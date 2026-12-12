@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autodiagnóstico Postura de Valor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F6F1E8;--card:#FFFDF9;--ink:#24332F;--muted:#55655F;--green:#24423D;--sage:#7E9C8E;--sage-soft:#E3ECE6;--wine:#6B3340;--wine-soft:#F3E4E6;--line:#DCD5C8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#4F6F62;margin:0}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:50px;line-height:1;color:var(--green);margin:14px 0 6px}
+.sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--wine);margin:0 0 20px}
+h2{font-size:21px;line-height:1.35;color:var(--green);margin:0 0 14px}
+h3{font-size:16px;color:var(--green);margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 22px;margin-top:18px}
+p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:14px}
+label.f{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,.opt:focus-within{outline:2px solid var(--sage);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:8px;border:1px solid var(--green);background:var(--green);color:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.wine{background:var(--wine);border-color:var(--wine)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.row.between{justify-content:space-between}
+.progress{height:6px;background:var(--sage-soft);border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;background:var(--sage);transition:width .25s}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--sage)}
+.opt input{margin-top:4px;accent-color:var(--green);width:18px;height:18px;flex:none}
+.opt.sel{border-color:var(--green);background:var(--sage-soft)}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--wine);background:var(--wine-soft);border-radius:4px;padding:3px 8px;margin-bottom:12px}
+.persona{display:flex;gap:14px;align-items:center;background:var(--sage-soft);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 2px;padding:10px 14px;margin:0 0 14px;max-width:90%;font-size:15px}
+.score{display:flex;align-items:baseline;gap:10px}
+.score b{font-family:'Cormorant Garamond',serif;font-size:72px;line-height:1;color:var(--green)}
+.profile{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--wine);margin:6px 0 10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #EEE8DD;font-size:14px}
+.bar .t{height:10px;background:var(--sage-soft);border-radius:5px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:5px}
+.bar span:last-child{text-align:right;font-weight:600}
+.tip{border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px;background:#fff}
+.a{background:var(--wine-soft);border-radius:6px;padding:10px 12px;font-size:14px;margin-top:8px}
+.b{background:var(--sage-soft);border-radius:6px;padding:10px 12px;font-size:14px;margin-top:8px}
+mark{background:#F2D4D9;color:inherit;border-radius:3px;padding:0 2px}
+.msgbox{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px;margin:6px 0}
+ul.clean{margin:8px 0 0;padding-left:20px}ul.clean li{margin-bottom:6px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #EEE8DD;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.tscroll{overflow-x:auto}
+details summary{cursor:pointer;color:var(--wine);font-weight:600;font-size:13px}
+.status{font-size:14px;padding:12px 14px;border-radius:8px;background:var(--sage-soft);margin-top:16px}
+.hidden{display:none}
+@media (max-width:520px){h1{font-size:40px}.bar{grid-template-columns:minmax(0,1fr) 80px 40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Diseñadores de Legado · Taller interno</p>
+  <h1>Autodiagnóstico<br>Postura de Valor</h1>
+  <p class="sub">Ingeniería de la Conversación</p>
+
+  <section id="s-intro" class="card">
+    <h2>Una semana con cinco prospectos</h2>
+    <p>Durante los próximos 20 minutos vas a vivir situaciones reales de tu trabajo: cómo te ven tus clientes, qué haces cuando te dejan en visto y, sobre todo, qué les escribes.</p>
+    <p>En cinco momentos vas a escribir el mensaje exacto que mandarías, como si estuvieras en tu WhatsApp. Esa es la parte más valiosa: tus palabras reales dicen más que cualquier opción.</p>
+    <p class="muted">Aquí no hay respuestas buenas ni malas: es tu punto de partida para el taller. Responde como actúas hoy y escribe como de verdad escribes, con tus muletillas y tus emojis.</p>
+    <label class="f" for="nombre">Tu nombre</label>
+    <input type="text" id="nombre" autocomplete="name" placeholder="Nombre y apellido">
+    <div class="row"><button class="btn" id="start" disabled>Comenzar</button></div>
+  </section>
+
+  <section id="s-q" class="card hidden">
+    <p class="muted" id="qCount"></p>
+    <div class="progress"><i id="qBar"></i></div>
+    <span class="tag" id="qTag" style="margin-top:14px"></span>
+    <div id="qPersona"></div>
+    <h2 id="qText"></h2>
+    <div id="qBody"></div>
+    <div class="row between">
+      <button class="btn ghost" id="back">Atrás</button>
+      <button class="btn" id="next" disabled>Siguiente</button>
+    </div>
+  </section>
+
+  <section id="s-res" class="hidden">
+    <div class="card">
+      <span class="tag">Tu diagnóstico</span>
+      <div class="score"><b id="rScore"></b><span class="muted">de 100 en postura de valor</span></div>
+      <p class="profile" id="rProfile"></p>
+      <p id="rDesc"></p>
+    </div>
+    <div class="card">
+      <h2>Tu recorrido, mensaje por mensaje</h2>
+      <p class="muted">Aquí está lo que escribiste, lo que resta valor marcado en rosa y una versión con postura de valor para comparar.</p>
+      <div id="rWalk"></div>
+    </div>
+    <div class="card">
+      <h2>Tus 9 señales</h2>
+      <p class="muted">Verde: postura de valor. Borgoña: aquí regalas tu valor.</p>
+      <div id="rBars"></div>
+    </div>
+    <div class="card">
+      <h2>Tus tres prioridades para el taller</h2>
+      <div id="rTips"></div>
+    </div>
+    <div class="card">
+      <h2>Tus pilares internos</h2>
+      <div id="rPillars"></div>
+    </div>
+    <div class="card">
+      <h2>Tu análisis</h2>
+      <div class="status" id="saveStatus">Enviando tus respuestas a Marie…</div>
+      <p style="margin-top:18px">Descarga tu PDF y guárdalo para ti: lo vas a usar en el taller.</p>
+      <div class="row" style="margin-top:8px"><button class="btn wine" id="pdfBtn">Descargar mi análisis en PDF</button><button class="btn hidden" id="shareBtn">Guardar o compartir PDF</button></div>
+      <p class="muted" id="pdfStatus" aria-live="polite" style="margin-top:10px"></p>
+      <div class="row"><button class="btn ghost" id="restart">Volver a empezar</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN: pega entre las comillas la URL de tu Apps Script (termina en /exec) ===== */
+const SHEET_URL = "PEGA_AQUI_TU_URL";
+/* ============================================================================================ */
+{
+const SIG = {
+  trat:{n:"Tratamiento", tip:"Tutea por defecto: suena cercano y seguro. Usa usted solo con personas mayores o si el cliente lo pide y lo sostiene.", a:"\"Buenas tardes, le escribo para darle seguimiento a su plan.\"", b:"\"Hola, Ana. Te escribo para retomar tu plan de protección.\""},
+  disc:{n:"Disculpas y justificaciones", tip:"Escribir es parte de tu trabajo. Entra directo al motivo. Guarda la disculpa para cuando de verdad fallaste.", a:"\"Perdón por molestar, no creas que me olvidé de ti.\"", b:"\"Ana, te escribo para retomar tu plan de protección.\""},
+  duda:{n:"Lenguaje de duda", tip:"Cambia \"solo quería\" y \"no sé si\" por lo que preparaste y lo que propones.", a:"\"Nada más quería ver si de casualidad te interesa.\"", b:"\"Preparé dos opciones para tu familia y quiero mostrártelas.\""},
+  dimi:{n:"Diminutivos", tip:"Nombra tu tiempo y tu propuesta en su tamaño real.", a:"\"¿Me regalas un ratito para una platiquita?\"", b:"\"Necesito 30 minutos para mostrarte tu plan.\""},
+  prop:{n:"Proporción", tip:"Iguala la extensión del cliente: mensajes cortos, una idea por mensaje. El detalle va en la cita.", a:"Mandar todos los precios y coberturas por WhatsApp.", b:"\"Te hago 3 preguntas por llamada y te doy un número exacto. ¿Te marco a las 6?\""},
+  cierre:{n:"Cierre", tip:"Termina cada mensaje con un siguiente paso: dos opciones de día y hora.", a:"\"Cuando tengas tiempo, me avisas.\"", b:"\"¿Te queda el jueves a las 6 pm o el viernes a las 10 am?\""},
+  seg:{n:"Seguimientos", tip:"Máximo dos seguimientos, cada uno con algo nuevo de valor. Después, un mensaje de cierre con elegancia.", a:"\"¿Pudiste ver mi mensaje? 🙏\"", b:"\"Ana, entiendo que hoy no es prioridad. Cierro tu expediente por ahora y aquí estoy cuando quieras retomarlo.\""},
+  senales:{n:"Lectura del cliente", tip:"Lee el 👍, el visto o la respuesta corta como un dato, no como un rechazo, y ajusta tu siguiente mensaje.", a:"\"¿Todo bien? ¿Te llegó lo que te mandé?\"", b:"\"Perfecto. El siguiente paso es tu firma; son 15 minutos. ¿Mañana a las 11 o a las 5?\""},
+  calidez:{n:"Calidez sin servilismo", tip:"Sé cercano y firme: amable con la persona, claro con tus condiciones y tu horario.", a:"\"¡Lo que tú digas, yo me acomodo a la hora que sea!\"", b:"\"Con gusto me adapto. Tengo martes a las 5 o miércoles a las 8.\""}
+};
+const PIL = {
+  abund:{n:"Abundancia", lo:"Con pocos prospectos es natural perseguir. Tu actividad diaria es la mejor cura: llena tu lista y tu postura cambia sola.", hi:"Tienes una lista sana de prospectos: eso te permite elegir en lugar de perseguir."},
+  conv:{n:"Convicción", lo:"Reúne tres historias reales de clientes protegidos o siniestros pagados. Contarlas de memoria se nota en cada mensaje.", hi:"Tienes historias reales a la mano: tu convicción se nota antes que tu propuesta."}
+};
+/* type c = opción (cada opción: texto, señal, puntos 0-2 sobre 2); w = escribir; p = pilar */
+const Q = [
+ {part:"Cómo te ven", t:"c", q:"Si les preguntáramos a tus prospectos cómo eres, lo más probable es que digan:", o:[["\"Súper disponible: me contesta a cualquier hora\"","calidez",0],["\"Muy detallista: me explica todo con mucho cuidado\"","prop",0],["\"Clara y puntual: siempre sé qué sigue\"","cierre",2],["\"Muy persistente: no se rinde conmigo\"","seg",0]]},
+ {part:"Cómo te ven", t:"c", q:"Sé honesto: ¿qué te cuesta más?", o:[["Proponer una fecha y hora concreta","cierre",0],["Dejar un mensaje sin respuesta sin volver a escribir","seg",0],["Escribir corto: siento que debo explicarlo todo","prop",0],["Pedir el tiempo del cliente sin sentir que lo molesto","disc",0]]},
+ {part:"Cómo te ven", t:"c", q:"Un prospecto no te contesta en tres días. Tu primer pensamiento es:", o:[["\"Seguro no le interesó, algo hice mal\"","senales",0],["\"Tengo que insistir para que no se me vaya\"","seg",0],["\"Está ocupado; le escribo después con algo útil\"","senales",2],["\"Ni modo, que siga el siguiente\"","senales",1]]},
+ {part:"Cómo te ven", t:"c", q:"¿Cuál de estas frases te sale con más naturalidad al escribir?", o:[["\"Perdón por la molestia…\"","disc",0],["\"Nada más quería saber…\"","duda",0],["\"¿Me regalas un minutito?\"","dimi",0],["\"Te escribo para…\"","duda",2]]},
+ {part:"Cómo te ven", t:"c", q:"Terminas una cita en la que el cliente no decidió. Lo más común es que te quedes con:", o:[["Alivio: al menos no me dijo que no","calidez",0],["La sensación de que fue buena plática y ya me buscará","cierre",0],["La siguiente reunión agendada con día y hora","cierre",2],["La idea de mandarle un resumen largo por WhatsApp","prop",0]]},
+ {part:"Situaciones", t:"c", q:"Un prospecto de 45 años te escribe: \"Buenas tardes, ¿me podría mandar información?\". Respondes:", o:[["\"Buenas tardes, con gusto le mando la información.\"","trat",1],["\"Hola, claro que sí, ahorita te la mando 😊\"","dimi",0],["\"¡Hola! Claro. Te mando lo esencial y te explico lo importante en 10 minutos. ¿Te marco hoy a las 6?\"","trat",2]]},
+ {part:"Situaciones", t:"c", q:"Un cliente te escribe un domingo a las 10:30 pm por algo que no es urgente. Tú:", o:[["Le contesto de inmediato para que vea que siempre estoy","calidez",0],["Le contesto el lunes a primera hora con la respuesta completa","calidez",2],["Le contesto rápido: \"mañana lo vemos\"","calidez",1]]},
+ {part:"Situaciones", t:"c", q:"Llevas dos seguimientos sin respuesta con un prospecto que te interesa mucho. Tú:", o:[["Le mando un tercero, más amable, por si no lo vio","seg",0],["Dejo de escribirle y espero a que me busque","seg",1],["Le escribo que cierro su expediente por ahora y que aquí estoy cuando quiera retomarlo","seg",2]]},
+ {part:"Situaciones", t:"c", q:"Llegas 10 minutos tarde a una videollamada con un cliente. Dices:", o:[["\"Una disculpa por el retraso. Gracias por esperarme; empecemos.\"","disc",2],["\"¡Perdón, perdón! Mil disculpas, se me complicó todo…\"","disc",0],["Nada, empiezo directo como si nada","disc",1]]},
+ {part:"Situaciones", t:"c", q:"El prospecto te dice: \"Me interesa, pero ahorita ando con mucho trabajo\". Respondes:", o:[["\"Claro, no te preocupes. Cuando tengas tiempo me avisas.\"","cierre",0],["\"Va, te busco en un mes.\"","cierre",1],["\"Te entiendo. Son 20 minutos y te ahorran tiempo después: ¿sábado a las 10 o lunes a las 7 pm?\"","cierre",2]]},
+ {part:"Situaciones", t:"c", q:"Te pregunta por WhatsApp: \"¿Y cuánto cuesta?\". Tú:", o:[["Le mando un audio largo explicando cómo funciona","prop",1],["\"Depende de lo que quieras proteger. Te hago 3 preguntas por llamada y te doy un número exacto. ¿Te marco a las 6?\"","prop",2],["Le mando precios y coberturas de varias opciones para que compare","prop",0]]},
+ {part:"Situaciones", t:"c", q:"Te dicen: \"Mándame la información por aquí y yo la reviso\". Tú:", o:[["La mando completa y espero a que me diga","senales",0],["La mando y al día siguiente le pregunto \"¿qué te pareció?\"","senales",1],["\"Con gusto. Para que te sirva, la ajusto a tu caso: dame 15 minutos el jueves a las 7 o el viernes a las 9.\"","senales",2]]},
+ {part:"Escríbelo tú", t:"w", who:"Carla", ini:"C", ctx:"34 años, mamá de dos. La conociste en una fiesta infantil y te dio su número.", q:"Escríbele tu primer mensaje.",
+  model:"Hola, Carla. Soy [tu nombre], nos conocimos en la fiesta del sábado. Me dedico a diseñar planes de protección para familias y me quedé pensando en lo que platicamos de tus hijos. ¿Te parece un café de 30 minutos el jueves o el viernes por la tarde?"},
+ {part:"Escríbelo tú", t:"w", who:"Luis", ini:"L", ctx:"41 años. Le mandaste su propuesta hace 4 días y te dejó en visto.", q:"Escribe tu seguimiento.",
+  model:"Luis, revisé de nuevo tu propuesta y encontré una forma de ajustar la aportación sin perder la protección de tu familia. ¿Te la muestro el martes a las 6 pm o el miércoles a las 8 am?"},
+ {part:"Escríbelo tú", t:"w", who:"Sofía", ini:"S", ctx:"Le mandaste la explicación de su plan y esto fue lo que te respondió:", bubble:"👍", q:"¿Qué le escribes ahora?",
+  model:"Perfecto, Sofía. El siguiente paso es tu firma; me toma 15 minutos. ¿Te queda mejor mañana a las 11 o a las 5?"},
+ {part:"Escríbelo tú", t:"w", who:"Jorge", ini:"J", ctx:"Canceló la cita una hora antes, por segunda vez.", bubble:"Oye, una disculpa, se me atravesó algo. ¿Lo movemos?", q:"Respóndele.",
+  model:"Jorge, entiendo que tu semana está complicada. Para no moverla una tercera vez, te propongo el sábado a las 10 am o el lunes a las 7 pm. ¿Cuál apartas?"},
+ {part:"Escríbelo tú", t:"w", who:"Daniela", ini:"D", ctx:"Acabas de presentarle su plan y al terminar te escribe:", bubble:"Me gustó, lo voy a platicar con mi esposo y te aviso.", q:"Respóndele.",
+  model:"Me parece muy bien que lo decidan juntos, Daniela. Te propongo revisarlo los tres en una llamada de 20 minutos, así tu esposo resuelve sus dudas directo conmigo. ¿Les queda el jueves a las 8 pm o el sábado a las 11?"},
+ {part:"Escríbelo tú", t:"w", who:"Tú", ini:"✎", ctx:"Ahora piensa en un cliente o prospecto real que te esté costando trabajo. Cambia su nombre.", q:"Escribe el mensaje que le mandarías hoy.", model:null},
+ {part:"Tus pilares", t:"p", p:"abund", q:"¿Cuántos prospectos activos tienes hoy en tu lista?", o:[["Menos de 10",0],["Entre 10 y 30",1],["Más de 30",2]]},
+ {part:"Tus pilares", t:"p", p:"conv", q:"¿Cuántas historias reales de clientes protegidos o siniestros pagados puedes contar de memoria?", o:[["Ninguna todavía",0],["Una o dos",1],["Tres o más",2]]}
+];
+const WA = "529213039249";
+const $ = (id) => document.getElementById(id);
+const ans = new Array(Q.length).fill(null);
+let idx = 0, result = null;
+const show = (id) => { ["s-intro","s-q","s-res"].forEach(s => $(s).classList.toggle("hidden", s!==id)); window.scrollTo(0,0); };
+const esc = (s) => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+$("nombre").addEventListener("input", e => { $("start").disabled = e.target.value.trim().length < 2; });
+$("start").onclick = () => { idx = 0; renderQ(); show("s-q"); };
+
+function renderQ(){
+  const it = Q[idx];
+  $("qCount").textContent = it.part + " · " + (idx+1) + " de " + Q.length;
+  $("qBar").style.width = (idx/Q.length*100) + "%";
+  $("qTag").textContent = it.part;
+  const per = $("qPersona"); per.innerHTML = "";
+  if (it.t === "w") {
+    const d = document.createElement("div"); d.className = "persona";
+    d.innerHTML = "<div class='av'></div><div><strong></strong><div class='muted'></div></div>";
+    d.querySelector(".av").textContent = it.ini; d.querySelector("strong").textContent = it.who; d.querySelector(".muted").textContent = it.ctx;
+    per.appendChild(d);
+    if (it.bubble) { const b = document.createElement("p"); b.className = "bubble"; b.textContent = it.bubble; per.appendChild(b); }
+  }
+  $("qText").textContent = it.q;
+  const box = $("qBody"); box.innerHTML = "";
+  if (it.t === "w") {
+    const ta = document.createElement("textarea"); ta.setAttribute("aria-label", it.q);
+    ta.placeholder = "Escríbelo tal como lo mandarías por WhatsApp…"; ta.value = ans[idx] || "";
+    ta.oninput = () => { ans[idx] = ta.value; $("next").disabled = ta.value.trim().length < 12; };
+    box.appendChild(ta);
+    $("next").disabled = (ans[idx]||"").trim().length < 12;
+  } else {
+    it.o.forEach((opt, i) => {
+      const lab = document.createElement("label"); lab.className = "opt" + (ans[idx]===i ? " sel" : "");
+      const inp = document.createElement("input"); inp.type = "radio"; inp.name = "q"; inp.checked = ans[idx]===i;
+      inp.onchange = () => { ans[idx] = i; renderQ(); };
+      const sp = document.createElement("span"); sp.textContent = opt[0];
+      lab.append(inp, sp); box.appendChild(lab);
+    });
+    $("next").disabled = ans[idx]===null;
+  }
+  $("next").textContent = idx === Q.length-1 ? "Ver mi diagnóstico" : "Siguiente";
+}
+$("next").onclick = () => { if (idx < Q.length-1){ idx++; renderQ(); window.scrollTo(0,0);} else finish(); };
+$("back").onclick = () => { if (idx>0){ idx--; renderQ(); } else show("s-intro"); };
+
+/* Analizador de mensajes escritos */
+const W = (src) => new RegExp("(?<!\\p{L})(?:" + src + ")(?!\\p{L})", "giu");
+const CHECKS = [
+  {s:"disc", k:"Disculpa o justificación", re:W("perd[oó]n\\p{L}*|disculp\\p{L}*|molest\\p{L}*|no creas que|no crea que|lamento|siento mucho"), tip:"Entra directo al motivo del mensaje."},
+  {s:"duda", k:"Lenguaje de duda", re:W("s[oó]lo|nada m[aá]s|no s[eé] si|si se puede|quer[ií]a|de casualidad|a lo mejor|tal vez|igual y"), tip:"Di lo que preparaste y lo que propones."},
+  {s:"dimi", k:"Diminutivo", re:W("minutit\\p{L}*|ratit\\p{L}*|momentit\\p{L}*|platiquit\\p{L}*|poquit\\p{L}*|cafecit\\p{L}*|rapidit\\p{L}*|segundit\\p{L}*|ahorit\\p{L}*|llamadit\\p{L}*|citit\\p{L}*|cosit\\p{L}*|infit\\p{L}*"), tip:"Nombra tu tiempo en su tamaño real: 30 minutos."},
+  {s:"cierre", k:"Cierre abierto", re:W("usted me dice|t[uú] me dices|me dices|cuando (?:usted )?puedas?|me avisas?|cuando gustes?|como (?:usted )?gustes?|cuando tengas tiempo|sin presi[oó]n|no te preocupes"), tip:"Termina con dos opciones de día y hora."},
+  {s:"calidez", k:"Tono servil", re:/lo que (?:usted |tú |tu )?(?:diga|digas|guste|gustes|ordene)|yo me acomodo|a la hora que (?:sea|puedas|pueda|quieras)|sin compromiso|🙏/giu, tip:"Sé amable y claro con tus condiciones."},
+  {s:"seg", k:"Seguimiento que persigue", re:W("pudiste ver|viste mi|te lleg[oó]|recibiste|todo bien|ya lo pensaste|ya lo checaste|ya lo viste"), tip:"Aporta algo nuevo en lugar de preguntar si vio tu mensaje."},
+  {s:"trat", k:"Trato de usted", re:W("usted|ustedes|disc[uú]lpeme|perdone|d[ií]game|av[ií]seme|cu[eé]nteme|le escribo|le comparto|le mando|me podr[ií]a|su familia|su plan|su propuesta"), tip:"Tutea: suena más cercano y seguro con la mayoría de tus clientes."}
+];
+const TIME = /\d|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|mañana|hoy|tarde|noche/i;
+function analyze(text){
+  let html = esc(text); const found = []; const hit = {};
+  CHECKS.forEach(c => {
+    const m = text.match(c.re);
+    if (m) { found.push(c.k + ": " + c.tip); hit[c.s] = true; html = html.replace(c.re, x => "<mark>" + x + "</mark>"); }
+  });
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  if (words > 60) { found.push("Mensaje largo (" + words + " palabras): divídelo o guarda el detalle para la cita."); hit.prop = true; }
+  if (!TIME.test(text)) { found.push("Sin siguiente paso: no propones día ni hora."); hit.cierre = true; }
+  return {html, found, hit, words};
+}
+
+function profileFor(t){
+  if (t>=85) return ["Postura de Valor","Guías la conversación con calidez y firmeza. Tu reto es sostenerla con los clientes que más te importan y modelarla para tu equipo."];
+  if (t>=65) return ["En transición","Tienes buenas bases. Todavía hay hábitos que regalan tu valor, sobre todo cuando escribes rápido. El taller te ayuda a pulirlos."];
+  if (t>=45) return ["Modo complaciente","Eres cercano y servicial, y esa calidez a veces se convierte en ceder el control. Aquí está tu mayor oportunidad de crecimiento."];
+  return ["Modo persecución","Hoy tus mensajes persiguen al cliente. Son hábitos de lenguaje, y con práctica se transforman rápido."];
+}
+
+function finish(){
+  const pts = {}, max = {}; Object.keys(SIG).forEach(k => { pts[k]=0; max[k]=0; });
+  const add = (k,v,m) => { pts[k]+=v; max[k]+=m; };
+  const pil = {abund:0, conv:0}; const walk = [];
+  Q.forEach((it,i) => {
+    if (it.t==="c") { const o = it.o[ans[i]]; add(o[1], o[2], 2); }
+    else if (it.t==="p") { pil[it.p] = it.o[ans[i]][1]; }
+    else {
+      const a = analyze(ans[i]||"");
+      ["disc","duda","dimi","cierre","calidez","seg","trat","prop"].forEach(k => add(k, a.hit[k]?0:4, 4));
+      walk.push({it, text:ans[i]||"", a});
+    }
+  });
+  const per = {}; Object.keys(SIG).forEach(k => per[k] = max[k] ? Math.round(pts[k]/max[k]*100) : 100);
+  const totalPts = Object.values(pts).reduce((a,b)=>a+b,0), totalMax = Object.values(max).reduce((a,b)=>a+b,0);
+  const total = Math.round(totalPts/totalMax*100);
+  const [pname, pdesc] = profileFor(total);
+  const weak = Object.keys(per).sort((a,b)=>per[a]-per[b]).filter(k=>per[k]<85).slice(0,3);
+  result = {nombre:$("nombre").value.trim(), total, perfil:pname, per, pil, weak,
+    mensajes: walk.map(w => ({quien:w.it.who, texto:w.text, hallazgos:w.a.found})), opciones: ans.map((a,i)=>Q[i].t==="w"?null:a)};
+
+  $("rScore").textContent = total; $("rProfile").textContent = pname; $("rDesc").textContent = pdesc;
+
+  const wk = $("rWalk"); wk.innerHTML = "";
+  walk.forEach(w => {
+    const d = document.createElement("div"); d.className = "tip";
+    d.innerHTML = "<strong></strong><div class='muted'></div><div class='msgbox'></div><ul class='clean'></ul>";
+    d.querySelector("strong").textContent = w.it.who === "Tú" ? "Tu cliente real" : w.it.who;
+    d.querySelector(".muted").textContent = w.it.ctx + (w.it.bubble ? " \"" + w.it.bubble + "\"" : "");
+    d.querySelector(".msgbox").innerHTML = w.a.html;
+    const ul = d.querySelector("ul");
+    (w.a.found.length ? w.a.found : ["Tu mensaje está en postura de valor: claro, cercano y con siguiente paso."]).forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    if (w.it.model) { const m = document.createElement("div"); m.className = "b"; m.innerHTML = "<b>Una versión con postura de valor:</b> <span></span>"; m.querySelector("span").textContent = w.it.model; d.appendChild(m); }
+    else { const m = document.createElement("div"); m.className = "b"; m.textContent = "Reescribe este mensaje en el taller con la plantilla: saludo con nombre, motivo en una línea, algo de valor y dos opciones de día y hora."; d.appendChild(m); }
+    wk.appendChild(d);
+  });
+
+  const bars = $("rBars"); bars.innerHTML = "";
+  Object.keys(SIG).forEach(k => {
+    const v = per[k], col = v>=85 ? "var(--sage)" : (v>=60 ? "#B9A07A" : "var(--wine)");
+    const d = document.createElement("div"); d.className = "bar";
+    d.innerHTML = "<span></span><div class='t'><i style='width:"+v+"%;background:"+col+"'></i></div><span>"+v+"</span>";
+    d.firstChild.textContent = SIG[k].n; bars.appendChild(d);
+  });
+  const tips = $("rTips"); tips.innerHTML = "";
+  if (!weak.length) { const p = document.createElement("p"); p.textContent = "Tus 9 señales están en postura de valor. Llega al taller listo para modelar a tus compañeros."; tips.appendChild(p); }
+  weak.forEach(k => {
+    const s = SIG[k], d = document.createElement("div"); d.className = "tip";
+    d.innerHTML = "<strong></strong><p style='margin:6px 0 0'></p><div class='a'><b>Resta valor:</b> <span></span></div><div class='b'><b>Postura de valor:</b> <span></span></div>";
+    d.querySelector("strong").textContent = s.n; d.querySelector("p").textContent = s.tip;
+    d.querySelector(".a span").textContent = s.a; d.querySelector(".b span").textContent = s.b;
+    tips.appendChild(d);
+  });
+  const pl = $("rPillars"); pl.innerHTML = "";
+  Object.keys(PIL).forEach(k => {
+    const d = document.createElement("div"); d.className = "tip";
+    d.innerHTML = "<strong></strong> <span class='muted'></span><p style='margin:6px 0 0'></p>";
+    d.querySelector("strong").textContent = PIL[k].n; d.querySelector(".muted").textContent = "· " + pil[k] + "/2";
+    d.querySelector("p").textContent = pil[k]===2 ? PIL[k].hi : PIL[k].lo; pl.appendChild(d);
+  });
+  $("pdfStatus").textContent = "";
+  show("s-res"); save();
+}
+
+/* PDF del análisis */
+const L1 = (s) => String(s).replace(/👍/g,"(pulgar arriba)").replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/•/g,"-").replace(/…/g,"...").replace(/[^\x00-\xFF]/g,"").replace(/[ \t]+/g," ").trim();
+function makePdf(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"pt", format:"letter"});
+  const W = 612, M = 54, CW = W - 2*M; let y = 60;
+  const GREEN=[36,66,61], WINE=[107,51,64], INK=[36,51,47], MUT=[85,101,95], SAGE=[126,156,142], SOFT=[227,236,230], PINK=[243,228,230], GOLD=[185,160,122];
+  const need = (h) => { if (y + h > 740) { doc.addPage(); y = 60; } };
+  const text = (s, size, color, style, gap) => {
+    doc.setFont("helvetica", style||"normal"); doc.setFontSize(size); doc.setTextColor(...color);
+    const lines = doc.splitTextToSize(L1(s), CW); const lh = size*1.35;
+    lines.forEach(l => { need(lh); doc.text(l, M, y); y += lh; }); y += (gap??6);
+  };
+  const box = (s, fill, label) => {
+    doc.setFont("helvetica","normal"); doc.setFontSize(10);
+    const lines = doc.splitTextToSize(L1((label?label+" ":"") + s), CW-20); const h = lines.length*13.5 + 14;
+    need(h+6); doc.setFillColor(...fill); doc.setDrawColor(220,213,200); doc.setLineWidth(0.6); doc.roundedRect(M, y, CW, h, 4, 4, fill[0]===255 ? "FD" : "F");
+    doc.setTextColor(...INK); lines.forEach((l,i) => doc.text(l, M+10, y+17+i*13.5)); y += h + 8;
+  };
+  const head = (s) => { y += 20; need(40); text(s, 14, GREEN, "bold", 4); doc.setDrawColor(...SAGE); doc.setLineWidth(0.8); doc.line(M, y-2, M+60, y-2); y += 10; };
+
+  doc.setFont("helvetica","bold"); doc.setFontSize(9); doc.setTextColor(79,111,98);
+  doc.text("DISEÑADORES DE LEGADO  ·  TALLER POSTURA DE VALOR", M, y); y += 30;
+  text("Autodiagnóstico Postura de Valor", 24, GREEN, "bold", 2);
+  text(result.nombre + "  ·  " + new Date().toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"}), 11, MUT, "normal", 14);
+  need(70); doc.setFont("helvetica","bold"); doc.setFontSize(44); doc.setTextColor(...GREEN); doc.text(String(result.total), M, y+34);
+  doc.setFontSize(11); doc.setFont("helvetica","normal"); doc.setTextColor(...MUT); doc.text("de 100", M + doc.getTextWidth(String(result.total))*4 + 8, y+34);
+  doc.setFont("helvetica","bold"); doc.setFontSize(18); doc.setTextColor(...WINE); doc.text(L1(result.perfil), M+150, y+30); y += 56;
+  text(profileFor(result.total)[1], 11, INK, "normal", 10);
+
+  head("Tus 9 señales");
+  Object.keys(SIG).forEach(k => {
+    const v = result.per[k]; need(20);
+    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(...INK); doc.text(L1(SIG[k].n), M, y+8);
+    doc.setFillColor(...SOFT); doc.roundedRect(M+200, y, 230, 9, 4, 4, "F");
+    doc.setFillColor(...(v>=85?SAGE:(v>=60?GOLD:WINE))); if (v>0) doc.roundedRect(M+200, y, Math.max(9,230*v/100), 9, 4, 4, "F");
+    doc.setFont("helvetica","bold"); doc.text(String(v), M+CW, y+8, {align:"right"}); y += 20;
+  });
+
+  head("Tus prioridades para el taller");
+  if (!result.weak.length) text("Tus 9 señales están en postura de valor.", 11, INK);
+  result.weak.forEach(k => { text(SIG[k].n, 12, GREEN, "bold", 2); text(SIG[k].tip, 10.5, INK, "normal", 4); box(SIG[k].a, PINK, "Resta valor:"); box(SIG[k].b, SOFT, "Postura de valor:"); y += 4; });
+
+  head("Tu recorrido, mensaje por mensaje");
+  Q.forEach((it,i) => {
+    if (it.t !== "w") return;
+    const a = analyze(ans[i]||"");
+    text(it.who === "Tú" ? "Tu cliente real" : it.who, 12, GREEN, "bold", 1);
+    text(it.ctx + (it.bubble ? ' "' + it.bubble + '"' : ""), 9.5, MUT, "normal", 4);
+    box(ans[i]||"", [255,255,255], "Tu mensaje:");
+    (a.found.length ? a.found : ["Tu mensaje está en postura de valor."]).forEach(f => text("- " + f, 10, WINE, "normal", 1));
+    y += 4;
+    if (it.model) box(it.model, SOFT, "Versión con postura de valor:");
+    y += 6;
+  });
+
+  head("Tus pilares internos");
+  Object.keys(PIL).forEach(k => { text(PIL[k].n + "  ·  " + result.pil[k] + "/2", 12, GREEN, "bold", 1); text(result.pil[k]===2 ? PIL[k].hi : PIL[k].lo, 10.5, INK, "normal", 8); });
+
+  const n = doc.getNumberOfPages();
+  for (let p=1; p<=n; p++) { doc.setPage(p); doc.setFont("helvetica","italic"); doc.setFontSize(9); doc.setTextColor(...WINE); doc.text("El poder de diseñar legados", M, 770); doc.setTextColor(...MUT); doc.text(p + " / " + n, W-M, 770, {align:"right"}); }
+  return doc.output("blob");
+}
+const fname = () => "Autodiagnostico Postura de Valor - " + result.nombre.replace(/[^\p{L}\p{N} ]/gu,"").trim() + ".pdf";
+$("pdfBtn").onclick = async () => {
+  const st = $("pdfStatus");
+  if (!window.jspdf) { st.textContent = "El generador de PDF todavía está cargando. Intenta de nuevo en unos segundos."; return; }
+  let blob; try { blob = makePdf(); } catch(e) { st.textContent = "No se pudo crear el PDF. Tus respuestas ya le llegaron a Marie de todos modos."; return; }
+  try {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname();
+    document.body.appendChild(a); a.click(); a.remove();
+    st.textContent = "Listo: busca tu PDF en Descargas.";
+  } catch(e) { st.textContent = "No se pudo descargar aquí. Tus respuestas ya le llegaron a Marie de todos modos."; }
+};
+try {
+  const probe = new File(["x"], "x.pdf", {type:"application/pdf"});
+  if (navigator.canShare && navigator.canShare({files:[probe]})) {
+    $("shareBtn").classList.remove("hidden");
+    $("shareBtn").onclick = async () => {
+      try { const f = new File([makePdf()], fname(), {type:"application/pdf"}); await navigator.share({files:[f], title:"Autodiagnóstico Postura de Valor"}); }
+      catch(e) {}
+    };
+  }
+} catch(e){}
+function summary(){
+  const r = result;
+  return "Autodiagnóstico Postura de Valor\nNombre: " + r.nombre + "\nÍndice: " + r.total + "/100 (" + r.perfil + ")\n" +
+    "Prioridades: " + (r.weak.length ? r.weak.map(k => SIG[k].n + " " + r.per[k]).join(", ") : "ninguna") + "\n" +
+    "Abundancia: " + r.pil.abund + "/2 · Convicción: " + r.pil.conv + "/2\n\nMis mensajes:\n" +
+    r.mensajes.map(m => "• " + m.quien + ": " + m.texto.replace(/\s+/g," ").slice(0,220)).join("\n");
+}
+$("restart").onclick = () => { ans.fill(null); show("s-intro"); };
+
+async function save(){
+  const st = $("saveStatus");
+  if (!/^https:\/\/script\.google\.com\//.test(SHEET_URL)) { st.textContent = "Tus respuestas no se pudieron enviar. Avísale a Marie."; return; }
+  const sig = Object.keys(SIG);
+  const payload = {
+    nombre: result.nombre, indice: result.total, perfil: result.perfil,
+    senales: sig.map(k => result.per[k]), abundancia: result.pil.abund, conviccion: result.pil.conv,
+    prioridades: result.weak.map(k => SIG[k].n).join(", "),
+    mensajes: result.mensajes.map(m => m.texto),
+    hallazgos: result.mensajes.map(m => m.quien + ": " + (m.hallazgos.length ? m.hallazgos.join(" | ") : "sin señales")).join("\n"),
+    respuestas: result.opciones.map(x => x === null ? "" : x).join(",")
+  };
+  try {
+    await fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload)});
+    st.textContent = "Listo: tus respuestas ya le llegaron a Marie. No necesitas mandarle nada más.";
+  } catch(e) { st.textContent = "No se pudieron enviar tus respuestas. Revisa tu conexión y toca Volver a empezar, o avísale a Marie."; }
+}
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</body>
+</html>
